@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07070c">
+  <meta name="description" content="BIBARS — a neon-soaked arcade Snake experience.">
+  <title>BIBARS — Neon Snake</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <canvas class="particle-field" id="particleField" aria-hidden="true"></canvas>
+
+  <main class="app-shell">
+    <header class="masthead">
+      <div class="eyebrow"><span class="live-dot"></span> ARCADE SYSTEM <span class="eyebrow-divider">/</span> EST. 2026</div>
+      <h1 class="wordmark" aria-label="BIBARS">
+        <span>B</span><span>I</span><span>B</span><span>A</span><span>R</span><span>S</span>
+        <i class="wordmark-flare" aria-hidden="true"></i>
+      </h1>
+      <p class="tagline">NEON NIGHTS. ONE MORE RUN.</p>
+    </header>
+
+    <section class="game-layout" aria-label="Snake game">
+      <div class="game-column">
+        <div class="hud">
+          <div class="hud-card score-card">
+            <span class="hud-label">SCORE</span>
+            <strong id="scoreValue">000</strong>
+          </div>
+          <div class="level-chip"><span class="level-indicator"></span><span id="levelValue">LVL 01</span></div>
+          <div class="hud-card best-card">
+            <span class="hud-label">BEST</span>
+            <strong id="bestValue">000</strong>
+          </div>
+        </div>
+
+        <div class="board-frame" id="boardFrame">
+          <div class="board-aura" aria-hidden="true"></div>
+          <div class="board-inner">
+            <canvas id="gameCanvas" width="600" height="600" aria-label="Snake game board" role="img"></canvas>
+            <div class="screen screen-start" id="startScreen">
+              <div class="screen-kicker"><span class="kicker-line"></span> READY PLAYER ONE <span class="kicker-line"></span></div>
+              <h2>ENTER THE<br><span>GRID</span></h2>
+              <p>Collect the pulse. Don't hit the edge.</p>
+              <button class="primary-button" id="startButton"><span>START RUN</span><span class="button-arrow">↗</span></button>
+              <span class="screen-hint">OR PRESS <kbd>ENTER</kbd></span>
+            </div>
+            <div class="screen screen-countdown hidden" id="countdownScreen" aria-live="assertive">
+              <span class="countdown-label">GET READY</span>
+              <strong id="countdownValue">3</strong>
+            </div>
+            <div class="screen screen-pause hidden" id="pauseScreen">
+              <span class="screen-kicker">SYSTEM PAUSED</span>
+              <h2>TAKE A<br><span>BREATHER</span></h2>
+              <button class="primary-button" id="resumeButton"><span>RESUME</span><span class="button-arrow">↗</span></button>
+              <span class="screen-hint">PRESS <kbd>P</kbd> TO CONTINUE</span>
+            </div>
+            <div class="screen screen-over hidden" id="gameOverScreen">
+              <span class="screen-kicker">RUN TERMINATED</span>
+              <h2>GRID<br><span>BREACHED</span></h2>
+              <p>Final score <strong id="finalScore">0</strong></p>
+              <button class="primary-button" id="restartButton"><span>RUN IT BACK</span><span class="button-arrow">↗</span></button>
+              <span class="screen-hint">PRESS <kbd>ENTER</kbd> TO RESTART</span>
+            </div>
+            <div class="board-scanline" aria-hidden="true"></div>
+          </div>
+          <span class="corner-mark corner-tl" aria-hidden="true"></span>
+          <span class="corner-mark corner-tr" aria-hidden="true"></span>
+          <span class="corner-mark corner-bl" aria-hidden="true"></span>
+          <span class="corner-mark corner-br" aria-hidden="true"></span>
+        </div>
+
+        <div class="mobile-controls" aria-label="Touch controls">
+          <button class="direction-button up" data-direction="up" aria-label="Move up">↑</button>
+          <button class="direction-button left" data-direction="left" aria-label="Move left">←</button>
+          <button class="direction-button down" data-direction="down" aria-label="Move down">↓</button>
+          <button class="direction-button right" data-direction="right" aria-label="Move right">→</button>
+        </div>
+
+        <div class="board-footer">
+          <span><span class="status-pulse"></span> SYSTEM ONLINE</span>
+          <span id="speedLabel">SPEED <b>01</b></span>
+        </div>
+      </div>
+
+      <aside class="side-panel">
+        <div class="panel-topline"><span>FIELD NOTES</span><span class="panel-index">01 — 03</span></div>
+        <h2>Stay in<br><span>the flow.</span></h2>
+        <p class="panel-copy">A little focus. A little velocity. See how long you can ride the signal.</p>
+        <div class="panel-rule"></div>
+        <div class="controls-list">
+          <div class="control-row"><span class="control-icon">↗</span><div><strong>MOVE</strong><small>ARROWS <i>OR</i> WASD</small></div><span class="key-group"><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd></span></div>
+          <div class="control-row"><span class="control-icon">Ⅱ</span><div><strong>PAUSE</strong><small>TAKE A BREATHER</small></div><kbd class="single-key">P</kbd></div>
+          <div class="control-row"><span class="control-icon">↻</span><div><strong>RESTART</strong><small>FRESH START</small></div><kbd class="single-key">R</kbd></div>
+        </div>
+        <div class="panel-rule"></div>
+        <div class="tip-card"><span class="tip-spark">✳</span><div><strong>PRO TIP</strong><p>Every five pulses, the grid gets faster. Stay sharp.</p></div></div>
+        <button class="sound-toggle" id="soundButton" aria-pressed="true"><span class="sound-icon">♫</span><span>SOUND</span><span class="sound-state" id="soundState">ON</span></button>
+        <div class="side-footer"><span>BIBARS®</span><span>NEON ARCADE <i>●</i></span></div>
+      </aside>
+    </section>
+
+    <footer class="page-footer"><span>DESIGNED FOR THE AFTER HOURS</span><span>© 2026 <i>—</i> PLAY WITH INTENTION</span></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
